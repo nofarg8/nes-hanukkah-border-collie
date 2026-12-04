@@ -210,7 +210,7 @@ $('start').onclick=()=>{A();startRun()};
 $('again').onclick=()=>{A();startRun()};
 $('stop').onclick=()=>{clearInterval(tickT);sfx.stop();$('stripIn').style.animationPlayState='paused';$('stop').hidden=true;$('runT').textContent='בחרו קלף אחד';setTimeout(()=>{$('stripIn').parentNode.hidden=true;const g=$('grid');g.innerHTML='';for(let i=0;i<6;i++){const b=document.createElement('button');b.style.background=COLS[i];b.style.animationDelay=i*.08+'s';b.textContent='?';b.setAttribute('aria-label','קלף '+(i+1));b.onclick=choose;g.appendChild(b);setTimeout(()=>sfx.deal(i),i*80)}$('pick').hidden=false},350)};
 
-function draw(){const r=Math.random(),t=r<.1?0:r<.4?1:2,pool=M.filter(m=>m[0]===t&&m!==cur);return pool[Math.floor(Math.random()*pool.length)]}
+function draw(){const pool=M.filter(m=>m!==cur);return pool[Math.floor(Math.random()*pool.length)]}
 function choose(){sfx.pick();cur=draw();done=false;blob=null;$('cPh').src=userPic||OXY;$('cTier').textContent=T[cur[0]];$('cTier').className='tier t'+(cur[0]+1);$('cNm').textContent=NM(cur);$('cDs').textContent=DS(cur);show('scr');initScratch()}
 
 let sctx,lastChk=0,sn=null;
